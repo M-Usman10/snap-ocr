@@ -1,0 +1,10 @@
+# Compiled menu bar binary (build with: swiftc -O SSOCRBar.swift -o SSOCRBar)
+SSOCRBar
+
+# Runtime artifacts
+status
+latest.png
+latest_tmp.png
+ocr_tmp.png
+.ocr_small.png
+*.png
