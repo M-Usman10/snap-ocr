@@ -6,7 +6,7 @@
     <string>com.ssocr.bar</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/usman/SS-OCR/SSOCRBar</string>
+        <string>/Users/usman/snap-ocr/SSOCRBar</string>
     </array>
     <key>RunAtLoad</key>
     <true/>

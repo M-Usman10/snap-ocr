@@ -1,4 +1,4 @@
-# SS-OCR
+# snap-ocr
 
 A tiny macOS tool for screenshot capture and on-device OCR using a local Ollama
 vision model. Two global hotkeys, an elegant menu bar indicator, everything runs
@@ -39,14 +39,14 @@ The menu bar shows a camera icon at idle, and an animated **Capturing** /
 
 ## Setup
 
-1. Clone this repo to `~/SS-OCR` (the scripts assume that path):
+1. Clone this repo to `~/snap-ocr` (the scripts assume that path):
    ```sh
-   git clone <repo-url> ~/SS-OCR
+   git clone <repo-url> ~/snap-ocr
    ```
 
 2. Build the menu bar indicator:
    ```sh
-   cd ~/SS-OCR
+   cd ~/snap-ocr
    swiftc -O SSOCRBar.swift -o SSOCRBar
    ```
 
@@ -57,8 +57,8 @@ The menu bar shows a camera icon at idle, and an animated **Capturing** /
 
 4. Add the hotkeys to `~/.skhdrc`:
    ```
-   cmd + shift - s : ~/SS-OCR/screenshot.sh
-   cmd + shift - o : ~/SS-OCR/ocr.sh
+   cmd + shift - s : ~/snap-ocr/screenshot.sh
+   cmd + shift - o : ~/snap-ocr/ocr.sh
    ```
    then start skhd:
    ```sh

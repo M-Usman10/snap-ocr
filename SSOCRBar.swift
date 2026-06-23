@@ -1,5 +1,5 @@
 // SSOCRBar — a tiny menu bar indicator for the screenshot/OCR hotkeys.
-// It watches ~/SS-OCR/status and updates the menu bar icon + title accordingly.
+// It watches ~/snap-ocr/status and updates the menu bar icon + title accordingly.
 //
 // Status file contents (written by the shell scripts):
 //   idle        -> camera icon, no text
@@ -11,7 +11,7 @@
 
 import Cocoa
 
-let statusPath = (NSHomeDirectory() as NSString).appendingPathComponent("SS-OCR/status")
+let statusPath = (NSHomeDirectory() as NSString).appendingPathComponent("snap-ocr/status")
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let menu = NSMenu()
-        menu.addItem(NSMenuItem(title: "SS-OCR", action: nil, keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "snap-ocr", action: nil, keyEquivalent: ""))
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Cmd+Shift+S — Screenshot", action: nil, keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "Cmd+Shift+O — OCR to clipboard", action: nil, keyEquivalent: ""))

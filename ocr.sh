@@ -6,9 +6,9 @@
 # floor we measured, but ~3-4x fewer pixels than the raw capture -> much faster.
 # keep_alive keeps the model resident in VRAM so repeat presses skip cold start.
 
-SHOT="$HOME/SS-OCR/latest.png"
+SHOT="$HOME/snap-ocr/latest.png"
 MODEL="glm-ocr"
-STATUS="$HOME/SS-OCR/status"
+STATUS="$HOME/snap-ocr/status"
 
 printf 'capturing' > "$STATUS"
 trap 'printf idle > "$STATUS"' EXIT
@@ -16,7 +16,7 @@ trap 'printf idle > "$STATUS"' EXIT
 # Capture first (independent of Cmd+Shift+S): click the window to OCR.
 # -w = pick a window, -o = no shadow, -x = no sound.
 # NOTE: screencapture refuses dot-prefixed (hidden) filenames, so use a plain name.
-TMP="$HOME/SS-OCR/ocr_tmp.png"
+TMP="$HOME/snap-ocr/ocr_tmp.png"
 /usr/sbin/screencapture -wox "$TMP"
 
 # Esc / empty capture -> bail quietly.
@@ -35,7 +35,7 @@ printf '' | pbcopy
 printf 'ocr' > "$STATUS"
 
 # Downscale a copy to 960px wide (only if wider than that).
-SMALL="$HOME/SS-OCR/.ocr_small.png"
+SMALL="$HOME/snap-ocr/.ocr_small.png"
 WIDTH=$(sips -g pixelWidth "$SHOT" 2>/dev/null | awk '/pixelWidth/{print $2}')
 if [ -n "$WIDTH" ] && [ "$WIDTH" -gt 960 ]; then
   sips --resampleWidth 960 "$SHOT" --out "$SMALL" >/dev/null 2>&1
@@ -72,7 +72,7 @@ PY
 )"
 
 if [ -z "$TEXT" ]; then
-  osascript -e 'display notification "OCR returned no text." with title "SS-OCR"'
+  osascript -e 'display notification "OCR returned no text." with title "snap-ocr"'
   exit 1
 fi
 
